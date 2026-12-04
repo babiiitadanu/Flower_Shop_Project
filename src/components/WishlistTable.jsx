@@ -2,10 +2,19 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Container, Table, Image, Button, Toast, ToastContainer } from "react-bootstrap";
 import { FiCheckCircle } from "react-icons/fi";
-import { useShop } from "../context/ShopContext";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  selectWishlist,
+  removeFromWishlist as removeFromWishlistAction,
+  addToCart as addToCartAction,
+} from "../store/shopSlice";
 
 function WishlistTable() {
-  const { wishlist, removeFromWishlist, addToCart } = useShop();
+  const dispatch = useDispatch();
+  const wishlist = useSelector(selectWishlist);
+  const removeFromWishlist = (id) => dispatch(removeFromWishlistAction(id));
+  const addToCart = (product, qty = 1) => dispatch(addToCartAction(product, qty));
+
   const [toast, setToast] = useState({ show: false, name: "", key: 0 });
 
   const handleAdd = (item) => {

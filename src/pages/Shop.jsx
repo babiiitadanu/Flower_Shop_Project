@@ -10,18 +10,26 @@ import {
   FiChevronRight,
   FiCheckCircle,
 } from "react-icons/fi";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  selectWishlist,
+  addToCart as addToCartAction,
+  addToWishlist as addToWishlistAction,
+} from "../store/shopSlice";
 import Header from "../components/Header";
 import PageBanner from "../components/PageBanner";
 import Footer from "../components/Footer";
 import QuickViewModal from "../components/QuickViewModal";
-import { useShop } from "../context/ShopContext";
 import { shopProducts, categories, shopColors, shopSizes, shopTags } from "../data/shopData";
 
 const PER_PAGE = 9;
 const PRICE_MAX = 30; // slider ki sabse badi price, zarurat ho to badal do
 
 function Shop() {
-  const { wishlist, addToCart, addToWishlist } = useShop();
+  const dispatch = useDispatch();
+  const wishlist = useSelector(selectWishlist);
+  const addToCart = (product, qty = 1) => dispatch(addToCartAction(product, qty));
+  const addToWishlist = (product) => dispatch(addToWishlistAction(product));
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState(null);

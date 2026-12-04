@@ -3,11 +3,17 @@ import { Link } from "react-router-dom";
 import { Container, Row, Col, Form, Button } from "react-bootstrap";
 import { FaUser, FaEnvelope, FaPhoneAlt, FaGlobe, FaPencilAlt } from "react-icons/fa";
 import { FiArrowDown, FiCheckCircle } from "react-icons/fi";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  selectCart,
+  selectCartTotal,
+  clearCart as clearCartAction,
+  addOrder as addOrderAction,
+} from "../store/shopSlice";
 import Header from "../components/Header";
 import PageBanner from "../components/PageBanner";
 import BrandLogos from "../components/BrandLogos";
 import Footer from "../components/Footer";
-import { useShop } from "../context/ShopContext";
 
 const COUPON_CODE = "FIAMA10"; // 10% discount
 const SHIPPING = 15;
@@ -72,7 +78,11 @@ function Field({ name, placeholder, icon: Icon, form, errors, onChange, type = "
 }
 
 function Checkout() {
-  const { cart, cartTotal, clearCart, addOrder } = useShop();
+  const dispatch = useDispatch();
+  const cart = useSelector(selectCart);
+  const cartTotal = useSelector(selectCartTotal);
+  const clearCart = () => dispatch(clearCartAction());
+  const addOrder = (order) => dispatch(addOrderAction(order));
 
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});

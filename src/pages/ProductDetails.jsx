@@ -3,11 +3,16 @@ import { Link, useParams } from "react-router-dom";
 import { Container, Row, Col, Image, Button, Toast, ToastContainer } from "react-bootstrap";
 import { FaRegStar, FaFacebookF, FaTwitter, FaPinterestP, FaInstagram } from "react-icons/fa";
 import { FiHeart, FiCheckCircle } from "react-icons/fi";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  selectWishlist,
+  addToCart as addToCartAction,
+  addToWishlist as addToWishlistAction,
+} from "../store/shopSlice";
 import Header from "../components/Header";
 import PageBanner from "../components/PageBanner";
 import ReviewsTab from "../components/ReviewsTab";
 import ShippingTab from "../components/ShippingTab";
-import { useShop } from "../context/ShopContext";
 import { products, colors, sizes } from "../data/products";
 
 /* key={id} lagane se related product par click karne par page naye sire se bharta hai */
@@ -18,7 +23,11 @@ function ProductDetails() {
 
 function ProductView({ id }) {
   const product = products[id];
-  const { wishlist, addToCart, addToWishlist } = useShop();
+
+  const dispatch = useDispatch();
+  const wishlist = useSelector(selectWishlist);
+  const addToCart = (item, quantity = 1) => dispatch(addToCartAction(item, quantity));
+  const addToWishlist = (item) => dispatch(addToWishlistAction(item));
 
   const [mainImg, setMainImg] = useState(product ? product.images[0] : "");
   const [color, setColor] = useState(colors[0]);

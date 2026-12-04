@@ -1,10 +1,18 @@
 import { Link } from "react-router-dom";
 import { Offcanvas, Image, Button } from "react-bootstrap";
 import { FiTrash2, FiX } from "react-icons/fi";
-import { useShop } from "../context/ShopContext";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  selectCart,
+  selectCartTotal,
+  removeFromCart as removeFromCartAction,
+} from "../store/shopSlice";
 
 function CartSidebar({ show, onHide }) {
-  const { cart, removeFromCart, cartTotal } = useShop();
+  const dispatch = useDispatch();
+  const cart = useSelector(selectCart);
+  const cartTotal = useSelector(selectCartTotal);
+  const removeFromCart = (id) => dispatch(removeFromCartAction(id));
 
   return (
     <Offcanvas show={show} onHide={onHide} placement="end" className="cart-offcanvas">

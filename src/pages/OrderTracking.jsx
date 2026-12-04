@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Container, Form, Button } from "react-bootstrap";
 import { FiCheck } from "react-icons/fi";
+import { useSelector } from "react-redux";
+import { selectOrders } from "../store/shopSlice";
 import Header from "../components/Header";
 import PageBanner from "../components/PageBanner";
 import BrandLogos from "../components/BrandLogos";
 import Footer from "../components/Footer";
-import { useShop } from "../context/ShopContext";
 
 const steps = ["Order Placed", "Processing", "Shipped", "Out for Delivery", "Delivered"];
 const money = (n) => `$${n.toFixed(2)}`;
@@ -14,7 +15,7 @@ const money = (n) => `$${n.toFixed(2)}`;
 const clean = (text) => text.trim().toUpperCase().replace("#", "").replace("FIAMA-", "");
 
 function OrderTracking() {
-  const { orders } = useShop();
+  const orders = useSelector(selectOrders);
 
   const [orderId, setOrderId] = useState("");
   const [email, setEmail] = useState("");

@@ -2,7 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { Container, Navbar, Nav, NavDropdown, Badge } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { FiHeart, FiShoppingBag } from "react-icons/fi";
-import { useShop } from "../context/ShopContext";
+import { useSelector } from "react-redux";
+import {
+  selectWishlist,
+  selectCartCount,
+  selectCartTotal,
+} from "../store/shopSlice";
 import CartSidebar from "./CartSidebar";
 
 const logo = "https://tunatheme.com/tf/html/fiama-preview/fiama/img/logo.png";
@@ -79,7 +84,9 @@ function SubMenu({ title, children }) {
 }
 
 function Header() {
-  const { wishlist, cartCount, cartTotal } = useShop();
+  const wishlist = useSelector(selectWishlist);
+  const cartCount = useSelector(selectCartCount);
+  const cartTotal = useSelector(selectCartTotal);
   const [showCart, setShowCart] = useState(false);
 
   return (

@@ -9,11 +9,12 @@ import {
   FaUser,
   FaSignOutAlt,
 } from "react-icons/fa";
+import { useSelector } from "react-redux";
+import { selectOrders } from "../store/shopSlice";
 import Header from "../components/Header";
 import PageBanner from "../components/PageBanner";
 import BrandLogos from "../components/BrandLogos";
 import Footer from "../components/Footer";
-import { useShop } from "../context/ShopContext";
 
 const tabs = [
   { key: "dashboard", label: "Dashboard", icon: FaHome },
@@ -62,7 +63,7 @@ function Dashboard({ user, onLogout }) {
 
 /* ---------- Orders ---------- */
 function Orders() {
-  const { orders } = useShop();
+  const orders = useSelector(selectOrders);
 
   return (
     <Table responsive className="align-middle text-dark">

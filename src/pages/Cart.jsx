@@ -12,11 +12,17 @@ import {
   ToastContainer,
 } from "react-bootstrap";
 import { FiCheckCircle } from "react-icons/fi";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  selectCart,
+  selectCartTotal,
+  removeFromCart as removeFromCartAction,
+  updateQty as updateQtyAction,
+} from "../store/shopSlice";
 import Header from "../components/Header";
 import PageBanner from "../components/PageBanner";
 import BrandLogos from "../components/BrandLogos";
 import Footer from "../components/Footer";
-import { useShop } from "../context/ShopContext";
 import { products } from "../data/products";
 
 const COUPON_CODE = "FIAMA10"; // 10% discount
@@ -25,7 +31,11 @@ const SHIPPING = 15;
 const money = (n) => `$${n.toFixed(2)}`;
 
 function Cart() {
-  const { cart, removeFromCart, updateQty, cartTotal } = useShop();
+  const dispatch = useDispatch();
+  const cart = useSelector(selectCart);
+  const cartTotal = useSelector(selectCartTotal);
+  const removeFromCart = (id) => dispatch(removeFromCartAction(id));
+  const updateQty = (id, qty) => dispatch(updateQtyAction(id, qty));
 
   const [coupon, setCoupon] = useState("");
   const [couponApplied, setCouponApplied] = useState(false);

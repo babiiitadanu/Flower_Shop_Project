@@ -2,13 +2,22 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Container, Image, Toast, ToastContainer } from "react-bootstrap";
 import { FiSearch, FiShuffle, FiCheckCircle } from "react-icons/fi";
-import { useShop } from "../context/ShopContext";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  selectWishlist,
+  addToCart as addToCartAction,
+  addToWishlist as addToWishlistAction,
+} from "../store/shopSlice";
 import { topProducts } from "../data/homeData";
 import ItemSlider from "./ItemSlider";
 import QuickViewModal from "./QuickViewModal";
 
 function TopProducts() {
-  const { wishlist, addToCart, addToWishlist } = useShop();
+  const dispatch = useDispatch();
+  const wishlist = useSelector(selectWishlist);
+  const addToCart = (product, qty = 1) => dispatch(addToCartAction(product, qty));
+  const addToWishlist = (product) => dispatch(addToWishlistAction(product));
+
   const [toast, setToast] = useState({ show: false, title: "", text: "", key: 0 });
   const [quickItem, setQuickItem] = useState(null);
   const [showQuick, setShowQuick] = useState(false);
